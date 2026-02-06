@@ -1,0 +1,97 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Himalayan Rug Industries",
+  "description": "Premium handwoven Tibetan rugs manufactured and exported from Nepal",
+  "url": "https://himalayanrugsindustry.com",
+  "logo": "https://himalayanrugsindustry.com/assets/images/Logo.jpg",
+  "image": "https://himalayanrugsindustry.com/assets/images/Logo.jpg",
+  "telephone": "+977 9851025007",
+  "email": "Nima.hri@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Maijubahal Marg, Chabahil",
+    "addressLocality": "Kathmandu",
+    "addressRegion": "Kathmandu District",
+    "postalCode": "44600",
+    "addressCountry": "NP"
+  },
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61571803632325",
+    "https://www.instagram.com/himalayanrugindustry"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Sales",
+    "telephone": "+977 9851025007",
+    "email": "Nima.hri@gmail.com"
+  },
+  "priceRange": "€85 - €250+",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "ratingCount": "25"
+  },
+  "knowsAbout": [
+    "Handwoven Rugs",
+    "Tibetan Carpets",
+    "Wool Rugs",
+    "Silk Rugs",
+    "Custom Rugs",
+    "Fair Trade",
+    "GoodWeave Certified"
+  ],
+  "certifications": [
+    {
+      "@type": "Organization",
+      "name": "GoodWeave International",
+      "url": "https://goodweave.org/",
+      "description": "Certified for child labor-free production and fair wages"
+    },
+    {
+      "@type": "Organization",
+      "name": "Nepal Carpet Association",
+      "url": "https://nepalcarpet.org.np/",
+      "description": "Member for quality standards and ethical production"
+    }
+  ],
+  "areaServed": {
+    "@type": "Country",
+    "name": "Global"
+  },
+  "foundingDate": "1990",
+  "founder": {
+    "@type": "Person",
+    "name": "Nima"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Handwoven Rugs Catalog",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "Wool Rugs",
+        "description": "Premium handwoven wool rugs from 60 to 150 knots",
+        "priceCurrency": "EUR",
+        "price": "85-250",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Silk & Wool Blend Rugs",
+        "description": "Luxurious silk and wool blended handwoven rugs",
+        "priceCurrency": "EUR",
+        "price": "138-250",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Natural Fiber Rugs",
+        "description": "Eco-friendly handwoven rugs using bamboo, hemp, and jute",
+        "priceCurrency": "EUR",
+        "price": "85-150",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+}

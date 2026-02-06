@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/jpeg" href="assets/images/Logo.jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our collections of handwoven rugs with transparent pricing. Premium materials including Tibetan wool, silk, and natural fibers. View rates and available sizes.">
+    <meta name="keywords" content="rug collections, pricing, wool carpets, silk rugs, handwoven designs, rug sizes">
+    <meta property="og:title" content="Collections & Pricing - Himalayan Rug Industries">
+    <meta property="og:description" content="Explore our collections of handwoven rugs with transparent pricing and premium materials.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://himalayanrugsindustry.com/collections.html">
+    <meta property="og:image" content="https://himalayanrugsindustry.com/assets/images/T1.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Collections & Pricing - Himalayan Rug Industries">
+    <meta name="twitter:description" content="Explore our collections of handwoven rugs with transparent pricing.">
+    <title>Collections & Pricing - Himalayan Rug Industries</title>
+    <!-- Same fonts/css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600166898405-da9535204843?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            /* Carpet texture */
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+            font-family: var(--font-heading);
+            font-weight: normal;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .material-tag {
+            display: inline-block;
+            background: #eee;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Gallery Styles */
+        .gallery-card {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            font-weight: bold;
+        }
+
+        .gallery-card:hover .gallery-card-overlay {
+            opacity: 1;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--primary-color);
+            transition: color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+            align-items: start;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .modal-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .modal-info p {
+            margin: 10px 0;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .info-value {
+            color: #666;
+        }
+
+        .price-display {
+            background: var(--accent-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .modal-button {
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+
+        .modal-button:hover {
+            background: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .modal-header {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 20px;
+                margin: 20% auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><img src="assets/images/Logo.jpg" alt="Himalayan Rugs Logo"
+                        style="height: 50px; width: auto; border-radius: 5px;"></span>
+                <span class="logo-text">Himalayan Rug Industries</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="collections.html" class="active">Collections</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">Our Heritage</a>
+                <a href="contact.html" class="btn-contact">Contact Us</a>
+            </div>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div>
+            <h1 class="hero-title" style="font-size: 3rem;">Collections & Rates</h1>
+            <p>Transparency in Quality and Value</p>
+        </div>
+    </header>
+
+    <div class="container section">
+
+        <!-- Materials Section -->
+        <div class="materials-section mb-5">
+            <!-- Materials Gallery -->
+            <div class="materials-gallery" style="margin-top: 0px; margin-bottom: 50px;">
+                <h3 class="section-title" style="font-size: 1.8rem;">Our Premium Raw Materials</h3>
+                <div class="divider text-left" style="margin: 20px 0;"></div>
+                <div class="grid-4">
+                    <div class="card gallery-card">
+                        <img src="assets/images/tibetean_wool.jpg" alt="Tibetan Wool"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>Tibetan Wool</span>
+                        </div>
+                        <p style="margin-top: 10px; text-align: center; font-weight: bold;">Tibetan Wool (Upper Nepal/Tibet)</p>
+                        <p style="text-align: center; color: #666; font-size: 0.9rem;">Premium quality wool from the Himalayan region</p>
+                    </div>
+                    <div class="card gallery-card">
+                        <img src="assets/images/NewZealand_wool.jpg" alt="New Zealand Wool"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>New Zealand Wool</span>
+                        </div>
+                        <p style="margin-top: 10px; text-align: center; font-weight: bold;">New Zealand Wool</p>
+                        <p style="text-align: center; color: #666; font-size: 0.9rem;">Fine quality international wool</p>
+                    </div>
+                    <div class="card gallery-card">
+                        <img src="assets/images/chinese_silk.jpg" alt="Chinese Silk"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>Chinese Silk</span>
+                        </div>
+                        <p style="margin-top: 10px; text-align: center; font-weight: bold;">Chinese Silk</p>
+                        <p style="text-align: center; color: #666; font-size: 0.9rem;">Lustrous silk for elegant designs</p>
+                    </div>
+                    <div class="card gallery-card">
+                        <img src="assets/images/viscose_cotton.jpg" alt="Viscose Cotton"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>Viscose / Cotton</span>
+                        </div>
+                        <p style="margin-top: 10px; text-align: center; font-weight: bold;">Viscose / Cotton (India)</p>
+                        <p style="text-align: center; color: #666; font-size: 0.9rem;">Soft and sustainable fibers</p>
+                    </div>
+                    <div class="card gallery-card">
+                        <img src="assets/images/bamboo_fiber.jpg" alt="Bamboo Fiber"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>Bamboo Fiber</span>
+                        </div>
+                        <p style="margin-top: 10px; text-align: center; font-weight: bold;">Bamboo Fiber (India)</p>
+                        <p style="text-align: center; color: #666; font-size: 0.9rem;">Eco-friendly bamboo fibers</p>
+                    </div>
+                    <div class="card gallery-card">
+                        <img src="assets/images/hemp_rolpa.webp" alt="Hemp"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>Hemp</span>
+                        </div>
+                        <p style="margin-top: 10px; text-align: center; font-weight: bold;">Hemp (Rolpa, Rukum, Nepal)</p>
+                        <p style="text-align: center; color: #666; font-size: 0.9rem;">Strong and durable local hemp</p>
+                    </div>
+                    <div class="card gallery-card">
+                        <img src="assets/images/Jute_terai.jpg" alt="Jute"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>Jute</span>
+                        </div>
+                        <p style="margin-top: 10px; text-align: center; font-weight: bold;">Jute (Terai, Nepal)</p>
+                        <p style="text-align: center; color: #666; font-size: 0.9rem;">Natural jute from Nepal</p>
+                    </div>
+                    <div class="card gallery-card">
+                        <img src="assets/images/banana_fiber.jpg" alt="Banana Fiber"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>Banana Fiber</span>
+                        </div>
+                        <p style="margin-top: 10px; text-align: center; font-weight: bold;">Banana Fiber (India)</p>
+                        <p style="text-align: center; color: #666; font-size: 0.9rem;">Sustainable banana fibers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collections Gallery -->
+            <div class="gallery-section scroll-reveal" style="margin-bottom: 60px;">
+                <h2 class="section-title">Gallery</h2>
+                <div class="divider text-left" style="margin: 20px 0;"></div>
+                <div class="grid-4">
+                    <div class="card gallery-card" data-design="T1" onclick="openDesignModal('T1')">
+                        <img src="assets/images/T1.png" alt="Design T1"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>View Details</span>
+                        </div>
+                        <p style="margin-top: 10px;">Premium Tibetan Knot</p>
+                    </div>
+                    <div class="card gallery-card" data-design="C1" onclick="openDesignModal('C1')">
+                        <img src="assets/images/C1.png" alt="Design C1"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>View Details</span>
+                        </div>
+                        <p style="margin-top: 10px;">Contemporary Design</p>
+                    </div>
+                    <div class="card gallery-card" data-design="L1" onclick="openDesignModal('L1')">
+                        <img src="assets/images/L1.png" alt="Design L1"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>View Details</span>
+                        </div>
+                        <p style="margin-top: 10px;">Natural Texture</p>
+                    </div>
+                    <div class="card gallery-card" data-design="D1" onclick="openDesignModal('D1')">
+                        <img src="assets/images/D1.png" alt="Design D1"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>View Details</span>
+                        </div>
+                        <p style="margin-top: 10px;">Geometric Pattern</p>
+                    </div>
+                    <div class="card gallery-card" data-design="CF1" onclick="openDesignModal('CF1')">
+                        <img src="assets/images/CF1.png" alt="Design CF1"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>View Details</span>
+                        </div>
+                        <p style="margin-top: 10px;">Custom Finish</p>
+                    </div>
+                    <div class="card gallery-card" data-design="T2" onclick="openDesignModal('T2')">
+                        <img src="assets/images/T2.png" alt="Design T2"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>View Details</span>
+                        </div>
+                        <p style="margin-top: 10px;">Traditional Motif</p>
+                    </div>
+                    <div class="card gallery-card" data-design="C2" onclick="openDesignModal('C2')">
+                        <img src="assets/images/C2.png" alt="Design C2"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>View Details</span>
+                        </div>
+                        <p style="margin-top: 10px;">Modern Elegance</p>
+                    </div>
+                    <div class="card gallery-card" data-design="D2" onclick="openDesignModal('D2')">
+                        <img src="assets/images/D2.png" alt="Design D2"
+                            style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+                        <div class="gallery-card-overlay">
+                            <span>View Details</span>
+                        </div>
+                        <p style="margin-top: 10px;">Abstract Art</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Design Modal -->
+        <div id="designModal" class="modal" onclick="closeDesignModal(event)">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <span class="modal-close" onclick="closeDesignModal()">&times;</span>
+                <div class="modal-header">
+                    <img id="modalImage" src="" alt="Design" class="modal-image">
+                    <div class="modal-info">
+                        <h2 id="modalTitle"></h2>
+                        <p id="modalDescription"></p>
+                        
+                        <div class="info-row">
+                            <span class="info-label">Material:</span>
+                            <span class="info-value" id="modalMaterial"></span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="info-label">Design Style:</span>
+                            <span class="info-value" id="modalStyle"></span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="info-label">Knot Type:</span>
+                            <span class="info-value" id="modalKnot"></span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">Pile Height:</span>
+                            <span class="info-value" id="modalPile"></span>
+                        </div>
+
+                        <div class="price-display" id="priceDisplay"></div>
+
+                        <a href="contact.html" class="modal-button" style="text-decoration: none;">
+                            <i class="fa-solid fa-envelope" style="margin-right: 8px;"></i>Request Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br><br>
+
+        <!-- Prices & Production Timeline (merged) -->
+        <div class="pricing-section scroll-reveal">
+            <h2 class="section-title">Prices & Production Timeline (per sqm)</h2>
+            <div class="divider text-left" style="margin: 20px 0;"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.N</th>
+                        <th>Particulars / Knot Density</th>
+                        <th>Production Duration</th>
+                        <th>EUR (€) / per sqm</th>
+                        <th>USD ($) / per sqm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>60 knot</td>
+                        <td>12 weeks</td>
+                        <td>85</td>
+                        <td>96</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>80 knot</td>
+                        <td>20 weeks</td>
+                        <td>105</td>
+                        <td>120</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>100 knot</td>
+                        <td>24 weeks</td>
+                        <td>138</td>
+                        <td>158</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>120 knot</td>
+                        <td>30 weeks</td>
+                        <td>150</td>
+                        <td>171</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>150 knot</td>
+                        <td>35–40 weeks</td>
+                        <td>180</td>
+                        <td>205</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top:18px; background:#fff; padding:18px; border-left:4px solid var(--accent-color);">
+                <p style="margin:6px 0;"><strong>Note:</strong> Prices shown are per square meter (m²) and are indicative. Final prices vary based on the percentage of <em>special materials</em> used (silk, hemp, bamboo fiber, jute) and custom finishes.</p>
+                <p style="margin:6px 0;"><strong>Volume Orders:</strong> Pricing for volume or bulk orders may vary — bulk order discounts apply. Please contact us with order quantities for a tailored quotation.</p>
+                <p style="margin:6px 0;">For exact pricing, lead times and custom requirements, please request a personalized quote.</p>
+                <a href="contact.html" class="btn btn-primary" style="display:inline-block; margin-top:10px;">Inquire for Customized Quote</a>
+            </div>
+        </div>
+
+
+        <!-- Sizes Table -->
+        <div class="sizes-section scroll-reveal">
+            <h2 class="section-title">Standard Available Sizes</h2>
+            <div class="divider text-left" style="margin: 20px 0;"></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Size (cm)</th>
+                            <th>Area (m²)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>40 x 60</td>
+                            <td>0.24</td>
+                        </tr>
+                        <tr>
+                            <td>60 x 90</td>
+                            <td>0.54</td>
+                        </tr>
+                        <tr>
+                            <td>70 x 140</td>
+                            <td>0.98</td>
+                        </tr>
+                        <tr>
+                            <td>90 x 160</td>
+                            <td>1.44</td>
+                        </tr>
+                        <tr>
+                            <td>120 x 180</td>
+                            <td>2.16</td>
+                        </tr>
+                        <tr>
+                            <td>140 x 200</td>
+                            <td>2.80</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Size (cm)</th>
+                            <th>Area (m²)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>170 x 240</td>
+                            <td>4.08</td>
+                        </tr>
+                        <tr>
+                            <td>200 x 200</td>
+                            <td>4.00</td>
+                        </tr>
+                        <tr>
+                            <td>200 x 250</td>
+                            <td>5.00</td>
+                        </tr>
+                        <tr>
+                            <td>200 x 300</td>
+                            <td>6.00</td>
+                        </tr>
+                        <tr>
+                            <td>250 x 300</td>
+                            <td>7.50</td>
+                        </tr>
+                        <tr>
+                            <td>250 x 350</td>
+                            <td>8.75</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <br><br>
+
+        <!-- Delivery Info -->
+        <div class="delivery-box"
+            style="background: #fdfdfd; padding: 30px; border-left: 5px solid var(--accent-color);">
+            <h3><i class="fa-solid fa-truck-fast" style="color: var(--accent-color);"></i> Delivery Information</h3>
+            <p style="margin-top: 10px;">
+                <strong>Single Order / Small Shipment:</strong> Air freight (Courier) is possible for orders up to
+                <strong>25 square meters</strong>. Delivered directly to your home address.
+            </p>
+            <p style="margin-top: 10px;">
+                <strong>Large Shipment (&gt;25 sqm):</strong> Customs clearance and any required documentation are the responsibility of the customer. Customers must complete import/customs procedures and pay all applicable taxes, duties, and fees according to their country's regulations.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Footer (Same as Index) -->
+    <footer class="footer" id="contact">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Himalayan Rug Industries</h3>
+                <p>Distinguished manufacturer and exporter of premium handwoven Tibetan rugs.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61571803632325" target="_blank"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/himalayanrugindustry?igsh=NmR4ZjZpdG1xaTgy&utm_source=qr" target="_blank"><i
+                            class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:nimahri@gmail.com" style="color: inherit; text-decoration: none;">nimahri@gmail.com</a></li>
+                    <li><i class="fa-brands fa-whatsapp" style="color:#097631; margin-right:4px;"></i>
+                    <a href="https://wa.me/9779851025007?text=Hello%20I%20am%20interested%20in%20your%20rugs"
+                    class="whatsapp-text"
+                    target="_blank">+977 9851025007
+                    </a></li>
+                    <li><i class="fa-solid fa-location-dot"></i> <a href="https://maps.app.goo.gl/8naDnDTW7Djfq4k1A" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Maijubahal Marg, Chabahil, Kathmandu, Nepal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="about.html">About & Process</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Associations Section -->
+        <div style="margin-top: 40px; padding: 30px; background: #f5f5f5; border-top: 1px solid #ddd;">
+            <h3 style="text-align: center; color: var(--primary-color); margin-bottom: 25px; font-size: 1.3rem;">Our Partnerships & Certifications</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; max-width: 600px; margin: 0 auto;">
+                <!-- Nepal Carpet Association -->
+                <div style="text-align: center;">
+                    <a href="https://nepalcarpet.org.np/" target="_blank" style="text-decoration: none;">
+                        <img src="assets/images/nepalcarpetlogo.png" alt="Nepal Carpet Association" 
+                            style="max-width: 100%; height: auto; margin-bottom: 10px;">
+                    </a>
+                    <p style="color: #666; font-size: 0.85rem; margin: 10px 0;">Nepal Carpet Association</p>
+                </div>
+                
+                <!-- GoodWeave International -->
+                <div style="text-align: center;">
+                    <a href="https://goodweave.org/" target="_blank" style="text-decoration: none;">
+                        <img src="assets/images/goodweavelogo.png" alt="GoodWeave International" 
+                            style="max-width: 100%; height: auto; margin-bottom: 10px;">
+                    </a>
+                    <p style="color: #666; font-size: 0.85rem; margin: 10px 0;">GoodWeave International</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Himalayan Rug Industries. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/9779851025007?text=Hello%20I%20am%20interested%20in%20your%20rugs" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Floating Instagram Button -->
+    <a href="https://www.instagram.com/himalayanrugindustry?igsh=NmR4ZjZpdG1xaTgy&utm_source=qr" class="instagram-float" target="_blank" aria-label="Follow on Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        // Design Details Database
+        const designDetails = {
+            T1: {
+                title: "Premium Tibetan Knot",
+                description: "Experience the finest traditional Tibetan craftsmanship with this premium hand-knotted design. Each knot represents generations of expertise and dedication to the art of rug weaving.",
+                image: "assets/images/T1.png",
+                material: "Tibetan Wool",
+                style: "Traditional",
+                knot: "Hand Knotted - 120+ Knots",
+                pile: "6mm",
+                pricePerMeter: "€150 / $171 per m²"
+            },
+            C1: {
+                title: "Contemporary Design",
+                description: "Modern aesthetics meet traditional craftsmanship in this contemporary collection. Perfect for modern homes and contemporary interiors seeking authentic artisanal quality.",
+                image: "assets/images/C1.png",
+                material: "Wool & Silk Blend",
+                style: "Contemporary",
+                knot: "Hand Knotted - 100 Knots",
+                pile: "5mm",
+                pricePerMeter: "€138 / $158 per m²"
+            },
+            L1: {
+                title: "Natural Texture",
+                description: "Celebrating the natural beauty of premium materials with subtle textures and earthy tones. Each piece showcases the organic qualities of hand-spun wool.",
+                image: "assets/images/L1.png",
+                material: "Natural Wool",
+                style: "Texture",
+                knot: "Hand Spun",
+                pile: "5mm",
+                pricePerMeter: "€105 / $120 per m²"
+            },
+            D1: {
+                title: "Geometric Pattern",
+                description: "Bold geometric patterns woven with precision and artistic vision. These designs add visual interest and sophistication to any interior space.",
+                image: "assets/images/D1.png",
+                material: "Wool & Silk",
+                style: "Geometric",
+                knot: "Hand Knotted - 100 Knots",
+                pile: "4mm",
+                pricePerMeter: "€138 / $158 per m²"
+            },
+            CF1: {
+                title: "Custom Finish",
+                description: "Tailor-made designs crafted to your specifications. Work with our artisans to create a rug that perfectly matches your vision and interior design.",
+                image: "assets/images/CF1.png",
+                material: "Custom Blend Available",
+                style: "Custom",
+                knot: "Hand Knotted",
+                pile: "Custom",
+                pricePerMeter: "Contact for Custom Quote"
+            },
+            T2: {
+                title: "Traditional Motif",
+                description: "Honoring centuries-old Tibetan and Himalayan weaving traditions. These designs feature authentic motifs and patterns passed down through generations.",
+                image: "assets/images/T2.png",
+                material: "Pure Wool",
+                style: "Traditional",
+                knot: "Hand Spun - 80 Knots",
+                pile: "5mm",
+                pricePerMeter: "€105 / $120 per m²"
+            },
+            C2: {
+                title: "Modern Elegance",
+                description: "Sophisticated modern designs with clean lines and refined color palettes. Ideal for contemporary and minimalist interior design aesthetics.",
+                image: "assets/images/C2.png",
+                material: "Bamboo, Wool & Silk",
+                style: "Modern",
+                knot: "Hand Knotted - 100 Knots",
+                pile: "5mm",
+                pricePerMeter: "€138 / $158 per m²"
+            },
+            D2: {
+                title: "Abstract Art",
+                description: "Artistic and expressive abstract designs that serve as statement pieces. Each rug is a unique expression of creativity and skilled craftsmanship.",
+                image: "assets/images/D2.png",
+                material: "Wool & Silk",
+                style: "Abstract",
+                knot: "Hand Knotted - 100 Knots",
+                pile: "4mm",
+                pricePerMeter: "€138 / $158 per m²"
+            }
+        };
+
+        // Open modal with design details
+        function openDesignModal(designId) {
+            const design = designDetails[designId];
+            if (!design) return;
+
+            document.getElementById('modalImage').src = design.image;
+            document.getElementById('modalTitle').textContent = design.title;
+            document.getElementById('modalDescription').textContent = design.description;
+            document.getElementById('modalMaterial').textContent = design.material;
+            document.getElementById('modalStyle').textContent = design.style;
+            document.getElementById('modalKnot').textContent = design.knot;
+            document.getElementById('modalPile').textContent = design.pile;
+            document.getElementById('priceDisplay').textContent = `Price: ${design.pricePerMeter}`;
+
+            document.getElementById('designModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeDesignModal(event) {
+            if (event && event.target.id !== 'designModal') return;
+            document.getElementById('designModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when pressing Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeDesignModal();
+            }
+        });
+    </script>
+</body>
+
+</html>
+

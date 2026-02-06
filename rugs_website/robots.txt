@@ -1,0 +1,24 @@
+# Robots.txt for Himalayan Rug Industries Website
+# This file tells search engines how to crawl and index your website
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /images-20260115T085434Z-3-001/
+
+# Allow specific search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Specify sitemap location
+Sitemap: https://himalayanrugsindustry.com/sitemap.xml
+
+# Crawl delay (milliseconds between requests)
+Crawl-delay: 0
+
+# Request rate (optional)
+Request-rate: 1/10s
